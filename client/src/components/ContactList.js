@@ -17,13 +17,17 @@ function ContactList() {
       } finally {
         setLoading(false);
       }
+    };
+
+    fetchContacts();
   }, []);
 
   const filteredContacts = contacts.filter(contact => {
     if (filter === '') return true;
     return (
-      contact.name.toLowerCase().includes(filter.toLowerCase()) ||
-      contact.phone.includes(filter)
+      (contact.name && contact.name.toLowerCase().includes(filter.toLowerCase())) ||
+      (contact.phone_number && contact.phone_number.includes(filter))
+    );
   });
 
   return (
@@ -52,10 +56,10 @@ function ContactList() {
             </tr>
           </thead>
           <tbody>
-            {contacts.map(contact => (
+            {filteredContacts.map(contact => (
               <tr key={contact.id}>
-                <td>{contact.name}</td>
-                <td>{contact.phone}</td>
+                <td>{contact.name || 'N/A'}</td>
+                <td>{contact.phone_number}</td>
                 <td>
                   <span className={`status-badge status-${contact.status}`}>
                     {contact.status}
@@ -64,8 +68,8 @@ function ContactList() {
                 <td>{contact.source}</td>
                 <td>
                   <div className="actions">
-                    <button className="btn btn-primary" onClick={() => console.log('View details')}">View</button>
-                    <button className="btn btn-secondary" onClick={() => console.log('Call')}">Call</button>
+                    <button className="btn btn-primary" onClick={() => console.log('View', contact.id)}>View</button>
+                    <button className="btn btn-secondary" onClick={() => console.log('Call', contact.phone_number)}>Call</button>
                   </div>
                 </td>
               </tr>
