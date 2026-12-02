@@ -216,7 +216,9 @@ app.use(morgan('dev'));
 // Serve static files
 app.use(express.static(path.join(__dirname, '../../public')));
 
-// API routes will be added here
+// Mount API routes
+const apiRoutes = require('./routes/index');
+app.use('/api', apiRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

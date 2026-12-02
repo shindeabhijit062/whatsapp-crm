@@ -9,10 +9,10 @@ router.get('/health', (req, res) => {
 });
 
 // API routes
-router.use('/api/contacts', require('./contacts'));
-router.use('/api/messages', require('./messages'));
-router.use('/api/campaigns', require('./campaigns'));
-router.use('/api/users', require('./users'));
-router.use('/api/analytics', require('./analytics'));
+router.use('/contacts', require('./contacts'));
+router.use('/messages', require('./messages'));
+router.use('/campaigns', require('./campaigns'));
+router.use('/users', require('./users'));
+router.use('/analytics', require('./analytics'));
 
 module.exports = router;
