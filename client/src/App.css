@@ -1,0 +1,46 @@
+/* App-level styles */
+
+.header {
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #25d366;
+}
+
+.header .nav {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+}
+
+.header a:hover {
+  color: #128c51;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  color: #1e3a8a;
+  font-size: 1.25rem;
+}
