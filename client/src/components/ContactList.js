@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './ContactList.css';
 
-function ContactList() {
+function ContactList({ onContactSelect }) {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('');
@@ -29,6 +29,12 @@ function ContactList() {
       (contact.phone_number && contact.phone_number.includes(filter))
     );
   });
+
+  const handleContactClick = (contact) => {
+    if (onContactSelect) {
+      onContactSelect(contact);
+    }
+  };
 
   return (
     <div>
@@ -57,7 +63,7 @@ function ContactList() {
           </thead>
           <tbody>
             {filteredContacts.map(contact => (
-              <tr key={contact.id}>
+              <tr key={contact.id} onClick={() => handleContactClick(contact)} className="contact-row">
                 <td>{contact.name || 'N/A'}</td>
                 <td>{contact.phone_number}</td>
                 <td>
@@ -68,8 +74,8 @@ function ContactList() {
                 <td>{contact.source}</td>
                 <td>
                   <div className="actions">
-                    <button className="btn btn-primary" onClick={() => console.log('View', contact.id)}>View</button>
-                    <button className="btn btn-secondary" onClick={() => console.log('Call', contact.phone_number)}>Call</button>
+                    <button className="btn btn-primary" onClick={(e) => { e.stopPropagation(); handleContactClick(contact); }}>View</button>
+                    <button className="btn btn-secondary" onClick={(e) => { e.stopPropagation(); console.log('Call', contact.phone_number); }}>Call</button>
                   </div>
                 </td>
               </tr>
